@@ -1,0 +1,82 @@
+import java.util.Scanner;
+
+public class MenuOperaciones {
+    
+    // Factorial recursivo
+    public static long factorial(int n) {
+        if (n <= 1) return 1;
+        return n * factorial(n - 1);
+    }
+
+    // Fibonacci iterativo
+    public static void fibonacci(int n) {
+        int a = 0, b = 1;
+        System.out.print("Serie Fibonacci: ");
+        for (int i = 0; i < n; i++) {
+            System.out.print(a + " ");
+            int temp = a + b;
+            a = b;
+            b = temp;
+        }
+        System.out.println();
+    }
+
+    // Secuencia de Collatz
+    public static void collatz(int n) {
+        System.out.print("Secuencia Collatz: ");
+        while (n != 1) {
+            System.out.print(n + " ");
+            if (n % 2 == 0) {
+                n = n / 2;
+            } else {
+                n = 3 * n + 1;
+            }
+        }
+        System.out.println("1");
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int opcion;
+        
+        do {
+            System.out.println("\n--- MENÚ ---");
+            System.out.println("1. Calcular Factorial");
+            System.out.println("2. Generar Fibonacci");
+            System.out.println("3. Generar Collatz");
+            System.out.println("4. Salir");
+            System.out.print("Elige una opción: ");
+            opcion = sc.nextInt();
+            
+            switch (opcion) {
+                case 1:
+                    System.out.print("Ingresa un número: ");
+                    int n1 = sc.nextInt();
+                    System.out.println("Factorial de " + n1 + " = " + factorial(n1));
+                    break;
+                    
+                case 2:
+                    System.out.print("¿Cuántos términos de Fibonacci?: ");
+                    int n2 = sc.nextInt();
+                    fibonacci(n2);
+                    break;
+                    
+                case 3:
+                    System.out.print("Ingresa un número: ");
+                    int n3 = sc.nextInt();
+                    collatz(n3);
+                    break;
+                    
+                case 4:
+                    System.out.println("Saliendo...");
+                    break;
+                    
+                default:
+                    System.out.println("Opción inválida.");
+            }
+            
+        } while (opcion != 4);
+        
+        sc.close();
+    }
+}
